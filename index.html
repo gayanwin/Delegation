@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegation of Financial Authority | NWSDB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden font-sans">
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 flex-shrink-0 z-20 shadow-sm relative h-16 flex items-center">
+    <div class="flex items-center justify-between w-full px-6">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm flex items-center justify-center">
+          <i data-lucide="droplet" class="w-5 h-5"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[11px] font-bold capitalize text-slate-500">NWSDB Financial System</span>
+          <h1 class="text-sm font-extrabold text-slate-800 tracking-tight">Delegation of Financial Authority</h1>
+        </div>
+      </div>
+      
+      <div class="flex-grow max-w-3xl mx-8">
+        <!-- Universal Search Bar -->
+        <div class="relative flex items-center w-full group">
+          <i data-lucide="search" class="absolute left-4 w-4 h-4 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+          <input type="text" id="global-search" oninput="handleSearch()" placeholder="Search limits, rules, or categories (e.g. 'petty cash', '15000')..." class="w-full pl-11 pr-10 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 bg-slate-50/50 hover:bg-slate-50 transition-all placeholder:text-slate-400">
+          <button onclick="clearSearch()" id="clear-search-btn" class="absolute right-3 p-1 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md hidden transition-colors">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <button onclick="showFlowchart()" class="flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors border border-indigo-100">
+          <i data-lucide="git-merge" class="w-3.5 h-3.5"></i> Flowchart
+        </button>
+        <button onclick="window.location.href='admin.html'" class="flex items-center gap-1.5 text-xs font-bold text-slate-600 bg-white hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors border border-slate-200 shadow-sm">
+          <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Update PDF
+        </button>
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-500"></i>
+          <span>Rev 08</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Split Layout -->
+  <div class="flex flex-1 overflow-hidden">
+    
+    <!-- Left Sidebar: Pages/Chapters -->
+    <aside class="w-80 bg-white border-r border-slate-200 flex-shrink-0 flex flex-col z-10">
+      <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <h2 class="text-[12px] font-bold text-slate-600 capitalize flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-blue-500"></i> Chapters
+        </h2>
+      </div>
+      <div id="sidebar-list" class="flex-1 overflow-y-auto p-3 flex flex-col gap-1 custom-scrollbar">
+        <!-- JS populates sidebar -->
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 bg-slate-50/50 overflow-y-auto relative custom-scrollbar">
+      <div class="p-6 md:p-8 lg:p-10 max-w-6xl mx-auto" id="main-content">
+        <!-- JS populates the tables here -->
+        <div class="flex flex-col items-center justify-center h-[60vh] text-slate-400">
+          <div class="bg-white p-6 rounded-full shadow-soft mb-4">
+             <i data-lucide="layout-dashboard" class="w-10 h-10 text-blue-100"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-500">Select a chapter or use the search bar to find financial limits.</p>
+        </div>
+      </div>
+      </div>
+      
+      <!-- Flowchart Modal Container -->
+      <div id="flowchart-container" class="hidden absolute inset-0 bg-white z-50 p-6 md:p-10 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-extrabold text-slate-800 flex items-center gap-3">
+            <i data-lucide="git-merge" class="w-6 h-6 text-indigo-500"></i> Approval Hierarchy
+          </h2>
+          <button onclick="hideFlowchart()" class="p-2 bg-slate-100 text-slate-500 hover:bg-slate-200 rounded-lg">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="flex-1 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center p-4 overflow-auto custom-scrollbar shadow-inner">
+          <div class="mermaid text-sm">
+            %% Mermaid chart will be rendered here
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

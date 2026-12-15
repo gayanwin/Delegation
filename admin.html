@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Update | NWSDB Financial System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden font-sans">
+
+  <header class="bg-white border-b border-slate-200 flex-shrink-0 z-20 shadow-sm relative h-16 flex items-center">
+    <div class="flex items-center justify-between w-full px-6">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm flex items-center justify-center">
+          <i data-lucide="shield" class="w-5 h-5"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[11px] font-bold capitalize text-slate-500">System Administration</span>
+          <h1 class="text-sm font-extrabold text-slate-800 tracking-tight">Upload Revised Delegation</h1>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <button onclick="window.location.href='index.html'" class="flex items-center gap-1.5 text-xs font-bold text-slate-600 bg-white hover:bg-slate-100 px-3 py-1.5 rounded-lg transition-colors border border-slate-200 shadow-sm">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to System
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto p-6 md:p-10 flex justify-center">
+    <div class="max-w-2xl w-full">
+      
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
+        <div class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="file-up" class="w-8 h-8 text-blue-600"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Update Delegation Data</h2>
+        <p class="text-sm text-slate-500 mb-8 leading-relaxed">
+          Upload a revised Delegation of Financial Authority PDF. The system will process the scanned images using AI to extract the updated tables and notes, and regenerate the underlying data model.
+        </p>
+
+        <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 p-10 hover:bg-blue-50 hover:border-blue-300 transition-colors cursor-pointer group flex flex-col items-center justify-center" id="drop-zone">
+          <i data-lucide="upload-cloud" class="w-12 h-12 text-slate-400 group-hover:text-blue-500 mb-4 transition-colors"></i>
+          <p class="text-slate-600 font-semibold text-lg mb-1 group-hover:text-blue-700">Drag & Drop your revised PDF here</p>
+          <p class="text-slate-400 text-sm">or click to browse files</p>
+          <input type="file" id="pdf-upload" class="hidden" accept=".pdf" />
+        </div>
+
+        <div id="processing-ui" class="hidden mt-8 text-left bg-slate-50 border border-slate-200 p-5 rounded-xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-bold text-slate-700" id="status-text">Uploading PDF to AI Engine...</span>
+            <i data-lucide="loader-2" class="w-4 h-4 text-blue-500 animate-spin" id="spin-icon"></i>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2">
+            <div class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <button id="start-btn" class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2" onclick="simulateUpload()">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Process PDF & Update System
+        </button>
+
+        <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg text-left">
+          <h4 class="text-[11px] font-extrabold text-amber-900 capitalize tracking-wide mb-2 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600"></i> Technical Notice</h4>
+          <p class="text-xs text-amber-800 leading-relaxed">
+            Since the PDF contains scanned images, processing must be handled by an external AI vision server (e.g., a Python script using Google Gemini API) rather than inside the web browser. This UI is a mockup template ready to be connected to your backend API.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+    
+    document.getElementById('drop-zone').addEventListener('click', () => {
+      document.getElementById('pdf-upload').click();
+    });
+
+    document.getElementById('pdf-upload').addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        document.querySelector('#drop-zone p.text-slate-600').textContent = e.target.files[0].name;
+      }
+    });
+
+    function simulateUpload() {
+      const btn = document.getElementById('start-btn');
+      const ui = document.getElementById('processing-ui');
+      const bar = document.getElementById('progress-bar');
+      const text = document.getElementById('status-text');
+
+      if (!document.getElementById('pdf-upload').files.length) {
+        alert("Please select a PDF file first.");
+        return;
+      }
+
+      btn.classList.add('hidden');
+      ui.classList.remove('hidden');
+
+      setTimeout(() => { bar.style.width = '30%'; text.textContent = 'Extracting scanned images from PDF...'; }, 1000);
+      setTimeout(() => { bar.style.width = '60%'; text.textContent = 'Running AI Vision OCR on financial tables...'; }, 3000);
+      setTimeout(() => { bar.style.width = '85%'; text.textContent = 'Rebuilding data.js structure...'; }, 5000);
+      setTimeout(() => { 
+        bar.style.width = '100%'; 
+        text.textContent = 'Update Complete!'; 
+        text.classList.remove('text-slate-700');
+        text.classList.add('text-emerald-600');
+        const icon = document.getElementById('spin-icon');
+        icon.classList.remove('lucide-loader-2', 'animate-spin', 'text-blue-500');
+        icon.classList.add('lucide-check-circle', 'text-emerald-500');
+        icon.setAttribute('data-lucide', 'check-circle');
+        lucide.createIcons();
+        setTimeout(() => window.location.href='index.html', 2000);
+      }, 7000);
+    }
+  </script>
+</body>
+</html>
